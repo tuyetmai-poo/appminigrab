@@ -1,0 +1,31 @@
+﻿<div id="map" style="height:500px;"></div>
+
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY"></script>
+
+<script>
+    let map, marker;
+
+    function initMap() {
+        let pos = { lat: @Model.DriverLat, lng: @Model.DriverLng };
+
+        map = new google.maps.Map(document.getElementById("map"), {
+            zoom: 15,
+            center: pos
+        });
+
+        marker = new google.maps.Marker({
+            position: pos,
+            map: map
+        });
+
+        setInterval(() => {
+            pos.lat += 0.0005;
+            pos.lng += 0.0005;
+
+            marker.setPosition(pos);
+            map.setCenter(pos);
+        }, 2000);
+    }
+
+    initMap();
+</script>

@@ -1,0 +1,20 @@
+﻿@model List<Trip>
+
+<a href="/Ride/Create">Đặt xe</a>
+
+<table border="1">
+    @foreach (var t in Model)
+    {
+        <tr>
+            <td>@t.Id</td>
+            <td>@t.Status</td>
+            <td>@t.Price</td>
+
+            <td>
+                <a href="/Ride/Map/@t.Id">Map</a> |
+                <a href="/Payment/Pay?tripId=@t.Id">Pay</a> |
+                <a href="/Support/Create?tripId=@t.Id">Complaint</a>
+            </td>
+        </tr>
+    }
+</table>
